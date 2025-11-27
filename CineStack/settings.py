@@ -31,6 +31,7 @@ ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1,192.168.20.
 
 # Application definition
 
+# Add to INSTALLED_APPS
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -39,15 +40,16 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'rest_framework.authtoken',  # Token authentication
-    'corsheaders',
+    'rest_framework.authtoken',
+    'corsheaders',  # ADD THIS LINE
     'playlist',
 ]
 
+# Add to MIDDLEWARE (at the top)
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware',  # CORS - must be at the top
+    'corsheaders.middleware.CorsMiddleware',  # ADD THIS LINE - MUST BE FIRST
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',  # For static files on Render
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -56,9 +58,19 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# CORS Configuration - Allow React Native / Snack Expo to connect
-CORS_ALLOW_ALL_ORIGINS = True  # For development; restrict in production
+# ADD THESE CORS SETTINGS
+CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_CREDENTIALS = True
+
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:19000",
+    "http://127.0.0.1:19000",
+    "http://localhost:19006",
+    "exp://127.0.0.1:19000",
+]
+
+# Also update ALLOWED_HOSTS
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '192.168.20.240', '0.0.0.0']
 
 # Django REST Framework Configuration
 REST_FRAMEWORK = {

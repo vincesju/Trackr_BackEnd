@@ -60,8 +60,18 @@ class LoginView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
+        # If username does not exist, return a clear 404 so front-end
+        # can inform the user that the username is not registered.
+        from django.contrib.auth.models import User
+
+        if not User.objects.filter(username=username).exists():
+            return Response(
+                {'error': 'Username does not exist'},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
         user = authenticate(username=username, password=password)
-        
+
         if user:
             token, _ = Token.objects.get_or_create(user=user)
             return Response({
@@ -70,8 +80,9 @@ class LoginView(APIView):
                 'username': user.username,
             })
         else:
+            # Username exists but authentication failed -> incorrect password
             return Response(
-                {'error': 'Invalid credentials'},
+                {'error': 'Incorrect password'},
                 status=status.HTTP_401_UNAUTHORIZED
             )
 
